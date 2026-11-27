@@ -12,3 +12,4 @@ lib/python*/
 pyvenv.cfg
 share/
 kredensial-latihan.txt
+.env
