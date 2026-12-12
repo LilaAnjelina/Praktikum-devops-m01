@@ -4,6 +4,8 @@ set -euo pipefail
 
 APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=lib/common.sh
+# shellcheck source=/dev/null
+# shellcheck disable=SC1091
 source "$APP_DIR/lib/common.sh"
 
 VENV_DIR="$APP_DIR/.venv"
@@ -18,7 +20,7 @@ port_is_free "$PORT" || die "port $PORT sudah dipakai proses lain"
 
 log_info "[2/5] Menyiapkan virtual environment..."
 [ -d "$VENV_DIR" ] || python3 -m venv "$VENV_DIR"
-# shellcheck source=/dev/null
+# shellcheck disable=SC1091
 source "$VENV_DIR/bin/activate"
 
 log_info "[3/5] Memasang dependensi terkunci..."
