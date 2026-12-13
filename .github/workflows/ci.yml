@@ -1,8 +1,8 @@
-name: CI
+name: Uji Masking Secret 
 
 on:
   push:
-    branches: [main]
+    branches: [uji-masking]
     tags: ["v*"]
     paths-ignore: ["**.md", "docs/**"]
   pull_request:
