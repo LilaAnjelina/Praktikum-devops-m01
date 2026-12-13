@@ -1,0 +1,19 @@
+name" Uji Masking Secret (hapus setelah praktikum) 
+on: 
+push: 
+    branches: [uji-masking] 
+  
+permissions: 
+  contents: read 
+  
+jobs: 
+  uji: 
+    runs-on: ubuntu-24.04 
+    timeout-minutes: 5 
+    steps: 
+      - name: Tampilkan secret contoh 
+        env: 
+          CONTOH: ${{ secrets.CONTOH_RAHASIA }} 
+        run: | 
+          echo "Apa adanya : $CONTOH" 
+          echo "Dibalik    : $(echo "$CONTOH" | rev)" 
