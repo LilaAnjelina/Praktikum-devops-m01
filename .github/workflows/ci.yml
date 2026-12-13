@@ -32,8 +32,8 @@ lint-test:
         uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
-          cache: pip
-          cache-dependency-path: |
+        cache: pip
+        cache-dependency-path: |
             requirements.txt
             requirements-dev.txt
       - name: Lint dan unit test
